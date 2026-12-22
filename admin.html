@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#6558F5">
+<title>منصة مهارة 360 — لوحة إدارة الاشتراكات والإحصائيات</title>
+<style>
+:root{
+--primary:#13BFD5;--primary-dark:#087FAE;--primary-soft:#E3F7FB;
+--purple:#6558F5;--purple-deep:#3B2FB8;--purple-soft:#ECE9FF;
+--green:#12B981;--orange:#FF9F43;--danger:#F04475;
+--bg:#EEF1FB;--card:#FFFFFF;--text:#1E2A44;--muted:#7A87A3;--line:#E3E8F5;
+--shadow:0 10px 30px rgba(59,47,184,.08);--shadow-lg:0 20px 45px rgba(59,47,184,.16);
+--grad:linear-gradient(120deg,#3B2FB8,#6558F5 40%,#087FAE 75%,#13BFD5);
+--r:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--text);font-family:'Cairo',Tahoma,sans-serif;padding:20px 14px 70px;
+background:radial-gradient(900px 420px at 90% -5%,#6558F52b,transparent 60%),radial-gradient(800px 400px at -10% 30%,#13BFD526,transparent 55%),radial-gradient(700px 380px at 110% 85%,#F044751a,transparent 55%),var(--bg);min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0;transition:.16s}
+button:hover{transform:translateY(-1px)}
+button:active{transform:scale(.98)}
+button:disabled{opacity:.55;cursor:not-allowed;transform:none}
+.wrap{max-width:1020px;margin:auto}
+
+/* Topbar */
+.topbar{background:color-mix(in srgb,var(--card) 86%,transparent);backdrop-filter:blur(14px);
+border:1px solid var(--line);border-radius:22px;padding:13px 18px;box-shadow:var(--shadow);
+display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:13px}
+.logo{width:50px;height:50px;border-radius:16px;background:var(--grad);color:#fff;display:grid;place-items:center;
+font-size:22px;font-weight:900;box-shadow:0 12px 24px #6558F545}
+.brand strong{display:block;font-size:16.5px;font-weight:900}
+.brand small{display:block;color:var(--muted);font-size:11px;margin-top:1px}
+.top-actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+
+/* Buttons */
+.primary-btn{background:var(--grad);color:#fff;border-radius:13px;padding:10px 17px;font-size:12.5px;font-weight:900;box-shadow:0 10px 22px #6558F53d}
+.primary-btn:hover{box-shadow:0 14px 28px #6558F555}
+.soft-btn{background:var(--purple-soft);color:var(--purple-deep);border:1px solid #D9D2FF;border-radius:13px;padding:9px 15px;font-size:12.5px;font-weight:800}
+.soft-btn:hover{background:#DFD9FF}
+.ok-btn{background:#E2F8EF;color:#0B8A5F;border:1px solid #B9ECD6;border-radius:13px;padding:9px 15px;font-size:12.5px;font-weight:800}
+.danger-btn{background:#FFE9F0;color:var(--danger);border:1px solid #FFC9D9;border-radius:13px;padding:9px 15px;font-size:12.5px;font-weight:800}
+
+/* Hero */
+.hero{position:relative;overflow:hidden;margin-top:16px;border-radius:28px;padding:30px;color:#fff;
+background:radial-gradient(620px 320px at 88% -12%,#13bfd58c,transparent 60%),radial-gradient(520px 280px at 0% 112%,#f0447559,transparent 55%),var(--grad);
+box-shadow:0 22px 48px rgba(59,47,184,.38)}
+.hero::before,.hero::after{content:'';position:absolute;border-radius:50%;border:1.5px solid #ffffff2e;pointer-events:none}
+.hero::before{width:360px;height:360px;left:-120px;top:-160px}
+.hero::after{width:220px;height:220px;left:-45px;top:-85px;border-color:#ffffff42}
+.hero-grid{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:7px;background:#ffffff22;border:1px solid #ffffff3d;backdrop-filter:blur(6px);border-radius:99px;padding:5px 13px;font-size:11px;font-weight:800;letter-spacing:.4px}
+.hero-eyebrow i{width:7px;height:7px;border-radius:50%;background:#2ee6a8;box-shadow:0 0 0 4px #2ee6a833;animation:pulse 1.8s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 7px #2ee6a81a}}
+.hero h1{margin:13px 0 7px;font-size:clamp(23px,4.6vw,34px);font-weight:900;line-height:1.35}
+.hero h1 .grad{background:linear-gradient(90deg,#8ff3ff,#c9c2ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:0;font-size:13px;opacity:.93;max-width:540px;line-height:1.95}
+.hero-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:19px;align-items:center}
+.hero-btn{border-radius:14px;padding:12px 19px;font-size:13px;font-weight:900}
+.hero-btn.solid{background:#fff;color:var(--purple-deep);box-shadow:0 12px 24px #0003}
+.hero-btn.ghost{background:#ffffff1f;color:#fff;border:1px solid #ffffff45;backdrop-filter:blur(6px)}
+.hero-btn:hover{transform:translateY(-2px)}
+.pill{background:#ffffff24;border:1px solid #ffffff44;border-radius:99px;padding:6px 13px;font-size:11px;font-weight:800;color:#fff}
+.hero-side{display:flex;flex-direction:column;align-items:center;gap:12px}
+.hero-ring{--p:0;width:138px;height:138px;border-radius:50%;display:grid;place-items:center;
+background:conic-gradient(#2ee6a8 calc(var(--p)*1%),#ffffff2b 0);position:relative;box-shadow:0 16px 32px #0003;transition:--p .6s}
+.hero-ring::before{content:'';position:absolute;inset:10px;border-radius:50%;background:linear-gradient(140deg,#4a3fd6,#0a6d99)}
+.hero-ring b{position:relative;font-size:27px;font-weight:900;line-height:1}
+.hero-ring small{position:relative;display:block;text-align:center;font-size:10px;opacity:.92;margin-top:3px}
+.hero-kpis{position:relative;z-index:1;display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:24px}
+.hero-kpi{background:#ffffff1a;border:1px solid #ffffff33;backdrop-filter:blur(8px);border-radius:17px;padding:13px 15px;transition:.18s}
+.hero-kpi:hover{background:#ffffff26;transform:translateY(-2px)}
+.hero-kpi small{display:block;font-size:11px;opacity:.9;font-weight:700}
+.hero-kpi b{font-size:22px;font-weight:900}
+@media(max-width:640px){.hero{padding:21px}.hero-side{flex-direction:row}.hero-kpis{gap:7px}.hero-kpi{padding:10px}.hero-kpi b{font-size:17px}.hero-ring{width:112px;height:112px}}
+
+/* Tabs */
+.tabs{display:flex;gap:8px;margin-top:16px;overflow:auto;padding:7px;border-radius:18px;
+background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(12px);border:1px solid var(--line);box-shadow:var(--shadow)}
+.tab-btn{padding:11px 18px;border-radius:13px;background:transparent;color:var(--muted);font-size:12.5px;font-weight:800;white-space:nowrap;flex:1}
+.tab-btn.active{background:var(--grad);color:#fff;box-shadow:0 10px 22px #6558F544}
+.pane{display:none;animation:fade .25s ease}
+.pane.active{display:block}
+@keyframes fade{from{opacity:.35;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* Stats */
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-top:16px}
+@media(max-width:780px){.stats-grid{grid-template-columns:repeat(2,1fr)}}
+.stat-card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow);position:relative;overflow:hidden;transition:.18s}
+.stat-card::after{content:'';position:absolute;top:0;right:0;left:0;height:4px;background:var(--grad)}
+.stat-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-lg)}
+.stat-ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;font-size:19px;margin-bottom:10px;background:var(--purple-soft)}
+.stat-card:nth-child(2) .stat-ico{background:var(--primary-soft)}
+.stat-card:nth-child(3) .stat-ico{background:#E2F8EF}
+.stat-card:nth-child(4) .stat-ico{background:#FFF1E0}
+.stat-card small{display:block;color:var(--muted);font-size:11.5px;font-weight:800}
+.stat-card strong{display:block;font-size:29px;font-weight:900;margin:3px 0 2px;line-height:1.15}
+.stat-card span{font-size:11px;color:var(--muted)}
+
+/* Panels & forms */
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:20px;margin-top:15px;box-shadow:var(--shadow)}
+.panel h2{margin:0 0 13px;font-size:15.5px;font-weight:900;display:flex;align-items:center;gap:8px}
+.panel h2::before{content:'';width:5px;height:19px;border-radius:99px;background:var(--grad);flex:none}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media(max-width:580px){.grid{grid-template-columns:1fr}}
+label{display:block;font-size:12px;font-weight:700;color:var(--muted)}
+.field{width:100%;margin-top:6px;border:1.5px solid var(--line);background:var(--bg);color:var(--text);
+border-radius:14px;padding:12px 14px;font-size:13.5px;outline:none;transition:.16s}
+.field:focus{border-color:var(--purple);background:var(--card);box-shadow:0 0 0 4px #6558F51f}
+.field[readonly]{opacity:.75}
+.inline-field{display:flex;gap:8px;align-items:stretch}
+.inline-field .field{flex:1}
+.inline-field button{margin-top:6px}
+.hint{color:var(--muted);font-size:11px;margin:5px 0 0;line-height:1.8}
+.empty{text-align:center;color:var(--muted);padding:26px 10px;font-size:12.5px}
+
+/* Bars */
+.bar-row{margin:14px 0}
+.bar-head{display:flex;justify-content:space-between;font-size:12.5px;font-weight:800;margin-bottom:7px}
+.bar-track{height:11px;background:var(--bg);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.bar-fill{height:100%;border-radius:99px;background:var(--grad);transition:width .5s ease}
+
+/* Badges & meta */
+.badge{display:inline-block;padding:3px 11px;border-radius:99px;font-size:10.5px;font-weight:800;background:var(--primary-soft);color:var(--primary-dark)}
+.badge.ok{background:#E2F8EF;color:#0B8A5F}
+.badge.warn{background:#FFF1E0;color:#B85D00}
+.badge.danger{background:#FFE9F0;color:var(--danger)}
+.meta-row{display:flex;justify-content:space-between;gap:12px;padding:10px 2px;border-bottom:1px dashed var(--line);font-size:12.5px}
+.meta-row:last-child{border-bottom:0}
+.code-box{background:linear-gradient(120deg,#171233,#0b2b3d);color:#cfe9ff;border-radius:16px;padding:16px;
+font-family:Consolas,monospace;font-size:12.5px;word-break:break-all;user-select:all;line-height:1.9;box-shadow:inset 0 0 0 1px #ffffff1a}
+
+/* Table */
+.table-wrap{overflow:auto;margin-top:10px;border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:12.5px;background:var(--card)}
+th,td{padding:12px 11px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{color:#fff;font-weight:900;background:var(--grad);border-bottom:0;font-size:11.5px}
+tbody tr{transition:.13s}
+tbody tr:hover{background:var(--purple-soft)}
+tbody tr:last-child td{border-bottom:0}
+td code{background:var(--bg);border:1px solid var(--line);padding:2px 8px;border-radius:8px;font-size:11px}
+
+/* Registry cards */
+.reg-card{border:1px solid var(--line);border-radius:19px;padding:16px;margin-top:12px;background:linear-gradient(180deg,var(--card),var(--bg));transition:.16s}
+.reg-card:hover{box-shadow:var(--shadow);transform:translateY(-2px);border-color:#CFC8FF}
+.reg-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.reg-top b{font-size:14.5px}
+.reg-code{margin-top:11px;padding:10px 13px;border-radius:12px;background:linear-gradient(120deg,#171233,#0b2b3d);
+color:#dce6ff;font-family:Consolas,monospace;font-size:11.5px;word-break:break-all;user-select:all}
+.reg-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:12px}
+.reg-actions button{padding:8px 13px;font-size:12px}
+
+/* Modal & login */
+.lock-overlay{position:fixed;inset:0;background:#12102bd9;backdrop-filter:blur(8px);z-index:50;display:none;place-items:center;padding:16px}
+.lock-overlay.active{display:grid}
+.lock-card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:26px;width:min(100%,430px);
+box-shadow:0 30px 70px #0007;animation:pop .22s ease;position:relative;overflow:hidden}
+.lock-card::before{content:'';position:absolute;top:0;right:0;left:0;height:5px;background:var(--grad)}
+@keyframes pop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+#genForm{animation:pop .22s ease}
+#toast{position:fixed;bottom:26px;left:50%;transform:translate(-50%,14px);background:linear-gradient(120deg,#241d63,#0a4d6e);
+color:#fff;padding:12px 21px;border-radius:14px;font-size:12.5px;font-weight:700;opacity:0;transition:.22s;pointer-events:none;z-index:70;white-space:nowrap;box-shadow:0 16px 36px #0005}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* Dark */
+body.dark{--primary:#26C9D9;--primary-dark:#54D6E3;--primary-soft:#17384A;--purple-soft:#2B2757;
+--bg:#0D1526;--card:#182238;--text:#E9EEFA;--muted:#9AA8C4;--line:#2C3A5C;
+--shadow:0 10px 30px #0005;--shadow-lg:0 20px 45px #0007}
+body.dark .field{background:#101A30}
+body.dark .field:focus{background:#14213C}
+body.dark .soft-btn{color:#C9C2FF;border-color:#453E8F}
+body.dark .soft-btn:hover{background:#37306E}
+body.dark .reg-card{background:linear-gradient(180deg,#182238,#121C31)}
+body.dark tbody tr:hover{background:#232F52}
+body.dark td code{background:#101A30}
+::-webkit-scrollbar{width:9px;height:9px}
+::-webkit-scrollbar-thumb{background:linear-gradient(#6558F5,#13BFD5);border-radius:99px}
+::-webkit-scrollbar-track{background:transparent}
+
+/* bottom tabs + desktop */
+body{padding-bottom:96px}
+.tabs{position:fixed;bottom:0;left:0;right:0;z-index:30;margin:0;border-radius:20px 20px 0 0;
+padding:8px 8px calc(8px + env(safe-area-inset-bottom));background:var(--card)}
+.tab-btn{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;font-size:11px}
+@media(min-width:900px){
+ .wrap{max-width:1180px;padding:0 20px}
+ .tabs{left:50%;right:auto;transform:translateX(-50%);width:min(760px,94vw);bottom:16px;border-radius:20px}
+ .tab-btn{flex-direction:row;justify-content:center;font-size:13px;padding:12px}
+ body{padding-bottom:110px}
+}
+</style>
+<style id="unified-ui">
+:root{--u-navy:#0f2a43;--u-teal:#0ea5a4;--u-teal2:#14b8a6;--u-bg:#eef4f7;--u-card:#fff;--u-text:#17324a;--u-muted:#6b7f8f;--u-radius:18px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{font-family:"Segoe UI",Tahoma,Arial,sans-serif!important;background:linear-gradient(180deg,#e8f3f5,#f6f9fa 260px)!important;color:var(--u-text)!important;padding-bottom:96px!important}
+header,.topbar,.app-header,.hero{background:linear-gradient(135deg,var(--u-navy),#14506b 55%,var(--u-teal))!important;color:#fff!important;border-radius:0 0 26px 26px!important;box-shadow:0 10px 28px rgba(15,42,67,.22)!important}
+.card,.panel,.box,.stat,.product-card,.order-card{background:var(--u-card)!important;border:1px solid #e2edf1!important;border-radius:var(--u-radius)!important;box-shadow:0 6px 20px rgba(15,42,67,.07)!important}
+button{font-family:inherit!important;border-radius:14px!important;transition:.18s}
+input,select,textarea{font-family:inherit!important;border:1.5px solid #d7e5ea!important;border-radius:14px!important;background:#fff!important}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:var(--u-teal)!important;box-shadow:0 0 0 3px rgba(20,184,166,.16)!important}
+.btn,.primary,button[type=submit]{background:linear-gradient(135deg,var(--u-teal2),#0d9488)!important;color:#fff!important;border:none!important;font-weight:700!important;box-shadow:0 6px 16px rgba(13,148,136,.28)!important}
+/* unified bottom tab bar for all three apps */
+.tabs,.bottom-tabs,.bottom-nav{position:fixed!important;inset:auto 10px 10px 10px!important;z-index:999!important;display:flex!important;gap:4px!important;background:rgba(255,255,255,.96)!important;backdrop-filter:blur(10px);border:1px solid #dcebee!important;border-radius:22px!important;padding:7px!important;box-shadow:0 12px 32px rgba(15,42,67,.20)!important;margin:0!important;width:auto!important;overflow-x:auto!important;scrollbar-width:none}
+.tabs::-webkit-scrollbar,.bottom-nav::-webkit-scrollbar{display:none}
+.tab-btn,.nav-item{flex:1 1 0!important;min-width:58px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;background:transparent!important;color:var(--u-muted)!important;border:none!important;border-radius:16px!important;padding:7px 2px!important;font-size:11px!important;font-weight:700!important;line-height:1.25!important;box-shadow:none!important;position:relative}
+.tab-btn span:first-child,.nav-item span:first-child{font-size:21px!important;line-height:1!important;display:block}
+.tab-btn.active,.nav-item.active{background:linear-gradient(135deg,var(--u-navy),#17617e)!important;color:#fff!important;box-shadow:0 7px 16px rgba(15,42,67,.30)!important}
+.tab-btn.active span:first-child,.nav-item.active span:first-child{transform:translateY(-1px) scale(1.08)}
+@media(min-width:900px){.tabs,.bottom-tabs,.bottom-nav{inset:auto auto 16px 50%!important;transform:translateX(-50%);width:min(760px,94vw)!important}.tab-btn,.nav-item{font-size:12.5px!important;padding:9px 4px!important}}
+</style><style id="admin-tabs-fix">
+#adminTabs{display:flex!important;position:fixed!important;bottom:10px!important;left:10px!important;right:10px!important;z-index:999!important;background:rgba(255,255,255,.97)!important;border:1px solid #dcebee!important;border-radius:22px!important;padding:7px!important;gap:4px!important;box-shadow:0 12px 32px rgba(15,42,67,.20)!important;overflow:visible!important}
+#adminTabs .tab-btn{flex:1 1 0!important;min-width:0!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:2px!important;padding:8px 2px!important;font-size:11px!important;white-space:normal!important}
+body{padding-bottom:110px!important}
+@media(min-width:900px){#adminTabs{left:50%!important;right:auto!important;transform:translateX(-50%);width:min(760px,94vw)!important}}
+</style></head>
+<body>
+<main class="wrap">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo">م</div>
+      <div>
+        <strong>منصة مهارة 360 — الإدارة</strong>
+        <small>لوحة تحكم الأكواد والإحصائيات وحزم التفعيل</small>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button type="button" class="soft-btn" id="cloudPullBtn">⬇ سحب من الخادم</button>
+      <button type="button" class="soft-btn" id="cloudPushBtn">⬆ تحديث الحالة</button>
+      <button type="button" class="soft-btn" id="refreshStatsBtn">↻ تحديث الإحصائيات</button>
+      <button type="button" class="danger-btn" id="adminLogoutBtn" style="display:none">خروج</button>
+      <button type="button" class="soft-btn" id="themeToggle">☾ المظهر</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <span class="hero-eyebrow"><i></i> MAHARA 360 · ADMIN CONSOLE</span>
+        <h1 id="heroGreeting">لوحة قيادة <span class="grad">بقالتي 360</span></h1>
+        <p>إدارة اشتراكات المتاجر وتجديدها وإيقافها وإعادة تشغيلها لحظياً، مع متابعة حالة المنصة من شاشة واحدة عبر Cloudflare D1.</p>
+        <div class="hero-actions">
+          <button type="button" class="hero-btn solid" data-open-add-store>＋ إضافة متجر جديد</button>
+          <button type="button" class="hero-btn ghost" data-tab="codes">🗂 سجل المتاجر المشتركة</button>
+          <span class="pill" id="lastSyncPill">آخر تحديث: —</span>
+        </div>
+      </div>
+      <div class="hero-side">
+        <div class="hero-ring" id="heroRing"><div><b id="heroActiveRate">0%</b><small>اشتراكات سارية</small></div></div>
+        <span class="pill" id="heroDate">—</span>
+      </div>
+    </div>
+    <div class="hero-kpis">
+      <div class="hero-kpi"><small>🏪 إجمالي المتاجر</small><b id="heroStores">0</b></div>
+      <div class="hero-kpi"><small>✅ سارية الآن</small><b id="heroActive">0</b></div>
+      <div class="hero-kpi"><small>⏰ تنتهي خلال 7 أيام</small><b id="heroSoon">0</b></div>
+    </div>
+  </section>
+
+  <nav class="tabs bottom-tabs" id="adminTabs">
+    <button type="button" class="tab-btn active" data-tab="dashboard"><span>📊</span>لوحة التحكم</button>
+    <button type="button" class="tab-btn" data-tab="codes"><span>🔑</span>الأكواد</button>
+    <button type="button" class="tab-btn" data-tab="ads"><span>📣</span>الإعلانات</button>
+    <button type="button" class="tab-btn" data-tab="verify"><span>🛡️</span>فحص الكود</button>
+  </nav>
+
+  <section id="pane-dashboard" class="pane active">
+    <div class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-ico">🏪</div><small>المتاجر المشتركة</small>
+        <strong id="dashStoresTotal">0</strong>
+        <span id="dashStoresBreakdown">سارية: 0 · منتهية: 0</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-ico">⬇️</div><small>إجمالي التحميلات</small>
+        <strong id="dashDownloadsTotal">0</strong>
+        <span id="dashDownloadsHint">حزم وسجلات مُصدّرة</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-ico">👥</div><small>إجمالي المستخدمين</small>
+        <strong id="dashUsersTotal">0</strong>
+        <span id="dashUsersSource">من بيانات المتاجر المحلية</span>
+      </div>
+      <div class="stat-card">
+        <div class="stat-ico">⏰</div><small>تنتهي قريباً (≤7 أيام)</small>
+        <strong id="dashExpiringSoon" style="color:var(--orange)">0</strong>
+        <span>تحتاج متابعة أو تجديد</span>
+      </div>
+    </div>
+
+    <div class="grid" style="margin-top:14px">
+      <div class="panel" style="margin-top:0">
+        <h2>توزيع الباقات وحالة الاشتراكات</h2>
+        <div class="bar-row">
+          <div class="bar-head"><span>الباقة الشهرية (MONTHLY)</span><span id="barMonthlyText">0</span></div>
+          <div class="bar-track"><div id="barMonthlyFill" class="bar-fill" style="width:0%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>الباقة السنوية (YEARLY)</span><span id="barYearlyText">0</span></div>
+          <div class="bar-track"><div id="barYearlyFill" class="bar-fill" style="width:0%"></div></div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-head"><span>نسبة الاشتراكات السارية</span><span id="barActiveRateText">0%</span></div>
+          <div class="bar-track"><div id="barActiveRateFill" class="bar-fill" style="width:0%"></div></div>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:0">
+        <h2>ضبط/مزامنة عدّادات المنصة</h2>
+        <div class="grid" style="margin-top:8px">
+          <label>مستخدمون خارجيون إضافيون
+            <input id="extraUsersInput" class="field" type="number" min="0" value="0">
+          </label>
+          <label>تعديل عدّاد التحميلات
+            <input id="downloadsOverrideInput" class="field" type="number" min="0" value="0">
+          </label>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+          <button type="button" class="primary-btn" id="saveMetricsBtn">حفظ الإحصائيات</button>
+          <button type="button" class="soft-btn" id="logDownloadBtn">＋ تسجيل تحميل حزمة</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <h2>حالة الاتصال بالخادم (Cloudflare Worker / D1)</h2>
+        <span id="adminCloudBadge" class="badge">جاهز</span>
+      </div>
+      <div class="grid" style="margin-top:8px">
+        <label>رابط الخادم (API)
+          <input id="adminGasUrlInput" class="field" type="url" readonly>
+        </label>
+        <label>معرّف قاعدة البيانات
+          <input id="adminCloudStoreIdInput" class="field" value="baqalati360 (D1 / DB)" readonly>
+        </label>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px">
+        <button type="button" class="primary-btn" id="saveAdminGasBtn">اختبار الاتصال بالخادم</button>
+        <button type="button" class="soft-btn" id="pullAdminGasBtn">سحب المتاجر الآن</button>
+        <button type="button" class="soft-btn" id="pushAdminGasBtn">تحديث العرض</button>
+      </div>
+      <p class="hint" id="adminCloudMeta">لم يتم التحقق من الاتصال بعد.</p>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <h2>أحدث المتاجر المشتركة</h2>
+        <button type="button" class="primary-btn" data-open-add-store>＋ إضافة متجر</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>المتجر</th>
+              <th>storeId</th>
+              <th>الباقة</th>
+              <th>الانتهاء</th>
+              <th>الحالة</th>
+              <th>حالة التشغيل</th>
+            </tr>
+          </thead>
+          <tbody id="dashStoresTableBody">
+            <tr><td colspan="6" class="empty">لا توجد متاجر مسجلة بعد</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <div class="panel" style="border:1px solid #fecdc2;background:#fff8f6">
+      <h2 style="color:#b42318">⚠️ تصفير البيانات التجريبية</h2>
+      <p class="hint">يحذف نهائياً كل المتاجر والمنتجات والزبائن والطلبات والمبيعات والمديونيات والإعلانات والعروض من الخادم، لبدء التشغيل الفعلي من الصفر. لا يمكن التراجع.</p>
+      <button type="button" id="resetDemoBtn" class="soft-btn" style="background:#d92d20;color:#fff;border-color:#d92d20;font-weight:700">🧹 تصفير كل البيانات التجريبية</button>
+    </div>
+  </section>
+
+  <section id="pane-codes" class="pane">
+    <div id="storeModalOverlay" class="lock-overlay">
+    <form id="genForm" class="panel" style="width:min(100%,760px);max-height:92vh;overflow:auto">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+      <h2 id="storeModalTitle">إضافة متجر جديد</h2>
+      <button type="button" id="closeStoreModalBtn" class="soft-btn">✕ إغلاق</button>
+      </div>
+      <div class="grid">
+        <label>معرّف المتجر (slug / storeId) — يُولّد آلياً
+          <div class="inline-field">
+            <input id="storeIdInput" class="field" required placeholder="مثال: mhr-noor">
+            <button type="button" class="soft-btn" id="regenStoreIdBtn" style="white-space:nowrap">↻ معرّف آلي</button>
+          </div>
+        </label>
+        <label>اسم المتجر *
+          <input id="storeNameInput" class="field" required placeholder="مثال: بقالة النور">
+        </label>
+        <label>جوال مالك المتجر *
+          <input id="ownerPhoneInput" class="field" inputmode="tel" required placeholder="مثال: 77xxxxxxx">
+        </label>
+        <label>رمز PIN لمالك المتجر * <small id="pinHint" class="hint"></small>
+          <div class="inline-field"><input id="ownerPinInput" class="field" inputmode="numeric" required placeholder="مثال: 123456"><button type="button" class="soft-btn" id="genPinBtn" style="white-space:nowrap">🎲 توليد PIN</button></div>
+        </label>
+        <label>واتساب المتجر (اختياري)
+          <input id="storeWhatsappInput" class="field" inputmode="tel" placeholder="9677xxxxxxxx">
+        </label>
+        <label>مبلغ الاشتراك (اختياري)
+          <input id="planAmountInput" class="field" type="number" min="0" value="0">
+        </label>
+        <label>نوع الباقة
+          <select id="planSelect" class="field">
+            <option value="MONTHLY">شهري (30 يوم)</option>
+            <option value="YEARLY">سنوي (365 يوم)</option>
+          </select>
+        </label>
+        <label>مدة الاشتراك بالأيام
+          <input id="daysInput" class="field" type="number" min="1" max="3650" value="30">
+        </label>
+        <label>تاريخ البدء / الإصدار
+          <input id="issuedAtInput" class="field" type="date" required>
+        </label>
+        <label>تاريخ الانتهاء
+          <input id="expiresAtInput" class="field" type="date" required>
+        </label>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button type="submit" id="createStoreSubmitBtn" class="primary-btn" style="flex:1;min-width:180px">إنشاء المتجر والاشتراك في الخادم</button>
+        <button type="button" id="recalcDateBtn" class="soft-btn">إعادة حساب تاريخ الانتهاء</button>
+      </div>
+    </form>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <h2>بيانات آخر متجر مُنشأ / مُجدّد</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" id="copyCodeBtn" class="soft-btn">نسخ المعرّف</button>
+          <button type="button" id="downloadLastPackBtn" class="ok-btn">⬇ تنزيل ملف البيانات</button>
+        </div>
+      </div>
+      <div id="generatedCodeBox" class="code-box">اضغط «إنشاء المتجر والاشتراك في الخادم» لإنشاء المتجر</div>
+      <div id="codeDetails" style="margin-top:12px"></div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+        <h2>سجل المتاجر على الخادم (<span id="registryCount">0</span>)</h2>
+        <div style="display:flex;gap:8px;flex-wrap:wrap">
+          <button type="button" class="primary-btn" data-open-add-store>＋ إضافة متجر</button>
+          <button type="button" id="exportRegistryBtn" class="soft-btn">تصدير السجل JSON</button>
+        </div>
+      </div>
+      <input id="registrySearch" class="field" placeholder="ابحث في السجل بمعرّف المتجر أو اسم المتجر...">
+      <div id="registryList">
+        <div class="empty">لا توجد متاجر مسجلة بعد</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pane-ads" class="pane">
+    <div class="panel">
+      <h2>📣 إعلانات تطبيق الزبون المنبثقة</h2>
+      <p class="hint">الإعلانات المفعّلة تظهر منبثقة عند كل فتح لتطبيق الزبون، ولا تظهر في الهيرو. اترك «متجر محدد» فارغاً للنشر على كل المتاجر، أو اكتب slug متجر واحد للنشر عنده فقط.</p>
+      <form id="adForm" class="grid" style="margin-top:12px">
+        <input type="hidden" id="adId">
+        <label>عنوان الإعلان *<input id="adTitle" class="field" required placeholder="مثال: جدّد اشتراكك واحصل على شهر مجاناً"></label>
+        <label>شارة الإعلان<input id="adBadge" class="field" placeholder="إعلان / جديد / عرض المنصة"></label>
+        <label class="full">نص الإعلان<textarea id="adText" class="field" rows="2" placeholder="تفاصيل الإعلان..."></textarea></label>
+        <label>صورة الإعلان<input id="adImageFile" class="field" type="file" accept="image/*"></label>
+        <label>أو رابط صورة<input id="adImage" class="field" placeholder="https://..."></label>
+        <div class="full" id="adImagePreview" style="display:none"><img id="adImagePreviewImg" alt="معاينة صورة الإعلان" style="width:100%;max-height:220px;object-fit:cover;border-radius:16px"><button type="button" class="soft-btn" id="adImageRemoveBtn" style="margin-top:8px">إزالة الصورة</button></div>
+        <label>رابط عند الضغط (اختياري)<input id="adLink" class="field" placeholder="https://wa.me/9677..."></label>
+        <label>متجر محدد slug (فارغ = كل المتاجر)<input id="adStoreSlug" class="field" placeholder="مثال: noorstoor"></label>
+        <label>الحالة<select id="adActive" class="field"><option value="1">منشور ويظهر للزبائن</option><option value="0">موقوف</option></select></label>
+        <div class="full" style="display:flex;gap:8px"><button class="primary-btn" type="submit" style="flex:1">نشر / حفظ الإعلان</button><button class="soft-btn" type="button" id="adResetBtn">جديد</button></div>
+      </form>
+    </div>
+    <div class="panel"><h2>الإعلانات المنشورة</h2><div id="adsList"><div class="empty">جاري التحميل...</div></div></div>
+  </section>
+  <section id="pane-verify" class="pane">
+    <div class="panel">
+      <h2>التحقق من حالة متجر على الخادم</h2>
+      <label>أدخل معرّف المتجر (slug) للتحقق من حالته واشتراكه مباشرة من الخادم
+        <input id="verifyCodeInput" class="field" placeholder="مثال: mhr-noor">
+      </label>
+      <button type="button" id="verifyCodeBtn" class="soft-btn" style="margin-top:6px">فحص المتجر</button>
+      <div id="verifyResult" style="margin-top:10px"></div>
+    </div>
+  </section>
+</main>
+
+<div id="adminLoginOverlay" class="lock-overlay">
+  <div class="lock-card">
+    <div class="brand" style="margin-bottom:14px">
+      <div class="logo">م</div>
+      <div>
+        <strong>تسجيل دخول الإدارة العامة</strong>
+        <small>منصة مهارة 360 — بقالتي 360</small>
+      </div>
+    </div>
+    <form id="adminLoginForm">
+      <label>كلمة مرور الإدارة *
+        <input id="adminPasswordInput" class="field" type="password" required placeholder="أدخل كلمة مرور الإدارة">
+      </label>
+      <label style="display:flex;align-items:center;gap:8px;margin-top:10px;font-size:13px"><input id="adminRememberMe" type="checkbox" checked> تذكرني على هذا الجهاز</label>
+      <button type="submit" id="adminLoginSubmitBtn" class="primary-btn" style="width:100%;margin-top:10px;padding:12px">دخول إلى لوحة الإدارة</button>
+    </form>
+  </div>
+</div>
+
+<div id="toast" role="status"></div>
+
+<script>
+(function(){
+const API_BASE='https://helpful-lily-fe7117.netlify.app';
+const TOKEN_KEY='B360_ADMIN_TOKEN';
+const METRICS_KEY='MHR360_PLATFORM_METRICS_V1';
+const $=id=>document.getElementById(id);
+
+let registry=[];const deletedStoreIds=new Set();
+let lastGeneratedCode='';
+let lastGeneratedEntry=null;
+let metrics={downloads:0,extraUsers:0};
+try{
+const m=JSON.parse(localStorage.getItem(METRICS_KEY));
+if(m&&typeof m==='object'){
+metrics.downloads=Math.max(0,Number(m.downloads)||0);
+metrics.extraUsers=Math.max(0,Number(m.extraUsers)||0);
+}
+}catch(e){}
+
+function getToken(){return localStorage.getItem(TOKEN_KEY)||sessionStorage.getItem(TOKEN_KEY)||'open-access';}
+function setToken(t,remember=true){localStorage.removeItem(TOKEN_KEY);sessionStorage.removeItem(TOKEN_KEY);if(t)(remember?localStorage:sessionStorage).setItem(TOKEN_KEY,t);}
+
+function friendlyError(status,serverMsg){
+if(serverMsg&&typeof serverMsg==='string')return serverMsg;
+if(status===401)return 'انتهت الجلسة، يرجى تسجيل الدخول مجدداً.';
+if(status===403)return 'غير مصرح لك بتنفيذ هذه العملية.';
+if(status===404)return 'العنصر المطلوب غير موجود على الخادم.';
+if(status>=500)return 'حدث خطأ في الخادم، حاول بعد قليل.';
+return 'تعذر إتمام الطلب، تحقق من الاتصال بالإنترنت.';
+}
+
+async function api(path,method='GET',body=null){
+const headers={'Accept':'application/json'};
+const token=getToken();
+if(token)headers['Authorization']='Bearer '+token;
+const opts={method,headers};
+if(body!==null){headers['Content-Type']='application/json';opts.body=JSON.stringify(body);}
+let res;
+try{
+res=await fetch(API_BASE+path,opts);
+}catch(e){
+throw new Error('تعذر الاتصال بالخادم، تحقق من الإنترنت.');
+}
+let data=null;
+try{data=await res.json();}catch(e){data=null;}
+if(res.status===401){
+setToken('');
+showLoginOverlay();
+throw new Error(friendlyError(401,data&&(data.error||data.message)));
+}
+if(!res.ok){
+throw new Error(friendlyError(res.status,data&&(data.error||data.message)));
+}
+return data;
+}
+
+function showLoginOverlay(){$('adminLoginOverlay').classList.remove('active');}
+function hideLoginOverlay(){$('adminLoginOverlay').classList.remove('active');}
+
+function sanitizeSlug(raw){
+return String(raw||'').trim().toLowerCase().replace(/[^a-z0-9_-]/g,'-').replace(/-+/g,'-').replace(/^-|-$/g,'');
+}
+function normPhone(p){
+let n=String(p||'').replace(/\D/g,'');
+if(n.startsWith('00967'))n=n.slice(5);
+else if(n.startsWith('00'))n=n.slice(2);
+if(n.startsWith('967'))n=n.slice(3);
+return n.replace(/^0+/,'');
+}
+function toast(msg){
+const el=$('toast');if(!el)return;
+el.textContent=msg;el.classList.add('show');
+clearTimeout(window._gt);window._gt=setTimeout(()=>el.classList.remove('show'),2800);
+}
+function esc(s){
+return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function todayStr(){
+const d=new Date();
+return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+function addDaysToDate(startStr,days){
+const base=new Date((startStr||todayStr())+'T00:00:00');
+if(Number.isNaN(base.getTime()))return todayStr();
+base.setDate(base.getDate()+(Number(days)||30));
+return new Date(base.getTime()-base.getTimezoneOffset()*60000).toISOString().slice(0,10);
+}
+function daysUntil(dateStr){
+const target=new Date(String(dateStr||'').slice(0,10)+'T00:00:00');
+const now=new Date(todayStr()+'T00:00:00');
+if(Number.isNaN(target.getTime()))return 0;
+return Math.round((target-now)/86400000);
+}
+function generateAutoStoreId(storeName){
+const ascii=(String(storeName||'').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,5))||'store';
+const alphabet='abcdefghjkmnpqrstuvwxyz23456789';
+let suffix='';
+for(let i=0;i<5;i++)suffix+=alphabet[Math.floor(Math.random()*alphabet.length)];
+return `${ascii}-${suffix}`;
+}
+function normalizeStoreRow(row){
+const slug=String(row.slug||row.storeId||row.store_id||'').trim();
+const exp=String(row.expires_at||row.expiresAt||row.subscription_expires_at||(row.subscription&&row.subscription.expires_at)||'').slice(0,10);
+return {
+id:row.id,
+storeId:slug,
+slug:slug,
+storeName:String(row.name||row.storeName||slug),
+ownerPhone:String(row.owner_phone||row.ownerPhone||''),
+whatsapp:String(row.whatsapp||''),
+plan:String(row.plan||'MONTHLY').toUpperCase(),
+days:Number(row.days)||((String(row.plan||'').toUpperCase()==='YEARLY')?365:30),
+issuedAt:String(row.created_at||row.issuedAt||todayStr()).slice(0,10),
+expiresAt:exp||todayStr(),
+active:row.is_active!==undefined?Boolean(Number(row.is_active)):(row.active!==undefined?Boolean(Number(row.active)):(row.status?row.status==='active':true))
+};
+}
+
+function saveMetrics(){
+localStorage.setItem(METRICS_KEY,JSON.stringify(metrics));
+}
+
+function renderAdminCloudUi(ok=true,msg=''){
+const urlInput=$('adminGasUrlInput');
+const badge=$('adminCloudBadge');
+const metaEl=$('adminCloudMeta');
+if(urlInput)urlInput.value=API_BASE;
+if(badge){
+badge.className=ok?'badge ok':'badge danger';
+badge.textContent=ok?'متصل بالخادم':'خطأ اتصال';
+}
+if(metaEl){
+metaEl.textContent=msg||`آخر مزامنة: ${new Date().toLocaleTimeString('ar-YE')} · المتاجر: ${registry.length}`;
+}
+}
+
+function renderDashboard(){
+let active=0,soon=0,expired=0,monthly=0,yearly=0;
+registry.forEach(item=>{
+const left=daysUntil(item.expiresAt);
+if(left<0||!item.active)expired++;else if(left<=7)soon++;else active++;
+if(item.plan==='YEARLY')yearly++;else monthly++;
+});
+const totalStores=registry.length;
+const activeTotal=active+soon;
+const activeRate=totalStores?Math.round((activeTotal/totalStores)*100):0;
+
+$('dashStoresTotal').textContent=totalStores;
+$('dashStoresBreakdown').textContent=`سارية: ${activeTotal} · منتهية/موقوفة: ${expired}`;
+$('dashDownloadsTotal').textContent=metrics.downloads;
+$('dashUsersTotal').textContent=metrics.extraUsers;
+$('dashUsersSource').textContent=`مضاف يدوياً: ${metrics.extraUsers}`;
+$('dashExpiringSoon').textContent=soon;
+$('heroStores').textContent=totalStores;$('heroActive').textContent=activeTotal;$('heroSoon').textContent=soon;
+$('heroActiveRate').textContent=activeRate+'%';$('heroRing').style.setProperty('--p',activeRate);
+const _h=new Date().getHours();
+$('heroGreeting').innerHTML=(_h<12?'صباح الخير ☀️ ':'مساء الخير 🌙 ')+'لوحة قيادة <span class="grad">بقالتي 360</span>';
+$('heroDate').textContent=new Date().toLocaleDateString('ar-YE',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+
+$('barMonthlyText').textContent=`${monthly} / ${totalStores}`;
+$('barYearlyText').textContent=`${yearly} / ${totalStores}`;
+$('barActiveRateText').textContent=`${activeRate}%`;
+$('barMonthlyFill').style.width=(totalStores?Math.round((monthly/totalStores)*100):0)+'%';
+$('barYearlyFill').style.width=(totalStores?Math.round((yearly/totalStores)*100):0)+'%';
+$('barActiveRateFill').style.width=activeRate+'%';
+
+if(document.activeElement!==$('extraUsersInput'))$('extraUsersInput').value=metrics.extraUsers;
+if(document.activeElement!==$('downloadsOverrideInput'))$('downloadsOverrideInput').value=metrics.downloads;
+$('lastSyncPill').textContent='آخر تحديث: '+new Date().toLocaleTimeString('ar-YE',{hour:'2-digit',minute:'2-digit'});
+
+const tbody=$('dashStoresTableBody');
+if(!registry.length){
+tbody.innerHTML='<tr><td colspan="6" class="empty">لا توجد متاجر مسجلة بعد</td></tr>';
+return;
+}
+tbody.innerHTML=registry.slice(0,20).map(item=>{
+const left=daysUntil(item.expiresAt);
+const badge=left<0?'<span class="badge danger">منتهي</span>':(left<=7?`<span class="badge warn">ينتهي خلال ${left} يوم</span>`:'<span class="badge ok">سارٍ</span>');
+const opBadge=item.active?'<span class="badge ok">نشط</span>':'<span class="badge danger">موقوف</span>';
+return `<tr><td><b>${esc(item.storeName||item.storeId)}</b></td><td><code>${esc(item.slug)}</code></td><td>${item.plan==='YEARLY'?'سنوي':'شهري'}</td><td>${esc(item.expiresAt)}</td><td>${badge}</td><td>${opBadge}</td></tr>`;
+}).join('');
+}
+
+function statusBadgeForExpiry(expDate,active){
+if(!active)return '<span class="badge danger">موقوف إدارياً</span>';
+const left=daysUntil(expDate);
+if(left<0)return `<span class="badge danger">منتهي منذ ${Math.abs(left)} يوم</span>`;
+if(left<=7)return `<span class="badge warn">ينتهي خلال ${left} يوم</span>`;
+return `<span class="badge ok">سارٍ (متبقي ${left} يوم)</span>`;
+}
+
+function renderRegistry(){
+const q=($('registrySearch').value||'').trim().toLowerCase();
+const list=registry.filter(item=>!q||String(item.slug||'').toLowerCase().includes(q)||String(item.storeName||'').toLowerCase().includes(q));
+$('registryCount').textContent=registry.length;
+$('registryList').innerHTML=list.length?list.map(item=>`
+  <div class="reg-card">
+    <div class="reg-top">
+      <div>
+        <b>${esc(item.storeName||item.slug)}</b> <span class="badge">${esc(item.slug)}</span>
+        ${statusBadgeForExpiry(item.expiresAt,item.active)}<br>
+        <small class="hint">الباقة: ${item.plan==='YEARLY'?'سنوي':'شهري'} · الانتهاء: <b>${esc(item.expiresAt)}</b>${item.ownerPhone?' · المالك: '+esc(item.ownerPhone):''}</small>
+      </div>
+    </div>
+    <div class="reg-code">رابط المتجر: ?store=${esc(item.slug)}</div>
+    <div class="reg-actions">
+      <button type="button" class="ok-btn" data-pack-reg="${esc(item.id)}">⬇ ملف البيانات</button>
+      <button type="button" class="soft-btn" data-wa-reg="${esc(item.id)}">واتساب</button>
+      <button type="button" class="ok-btn" data-renew-store="${esc(item.id)}">↻ تجديد</button>
+      <button type="button" class="soft-btn" data-toggle-status="${esc(item.id)}">${item.active?'إيقاف المتجر':'إعادة تشغيل المتجر'}</button>
+      <button type="button" class="soft-btn" data-copy-reg="${esc(item.id)}">نسخ المعرّف</button>
+      <button type="button" class="soft-btn" data-load-reg="${esc(item.id)}">تحميل</button>
+      <button type="button" class="soft-btn" data-edit-store="${esc(item.id)}">✏️ تعديل</button>
+      <button type="button" class="soft-btn" style="color:#d92d20" data-delete-store="${esc(item.id)}">🗑 حذف</button>
+    </div>
+  </div>
+`).join(''):'<div class="empty">لا توجد متاجر مطابقة</div>';
+renderDashboard();
+}
+
+async function fetchStores({silent=false}={}){
+if(!getToken()){showLoginOverlay();return false;}
+try{
+const res=await api('/admin/stores?t='+Date.now(),'GET');
+const rows=Array.isArray(res)?res:(Array.isArray(res.stores)?res.stores:[]);
+registry=rows.map(normalizeStoreRow).filter(x=>!deletedStoreIds.has(String(x.id)));
+renderRegistry();
+renderAdminCloudUi(true);
+return true;
+}catch(err){
+renderAdminCloudUi(false,err.message);
+if(!silent)toast(err.message);
+return false;
+}
+}
+
+function showGeneratedOutput(entry){
+lastGeneratedCode=entry.slug;
+lastGeneratedEntry=entry;
+$('generatedCodeBox').textContent=`معرّف المتجر (slug): ${entry.slug} | الانتهاء: ${entry.expiresAt}`;
+$('verifyCodeInput').value=entry.slug;
+$('codeDetails').innerHTML=`
+  <div class="meta-row"><span>معرّف المتجر (slug)</span><b>${esc(entry.slug)}</b></div>
+  <div class="meta-row"><span>اسم المتجر</span><b>${esc(entry.storeName||'غير محدد')}</b></div>
+  <div class="meta-row"><span>الباقة</span><b>${entry.plan==='YEARLY'?'سنوي (YEARLY)':'شهري (MONTHLY)'}</b></div>
+  <div class="meta-row"><span>تاريخ الانتهاء</span><b>${esc(entry.expiresAt)}</b></div>
+`;
+}
+
+function downloadActivationPack(entry){
+if(!entry)return toast('لا توجد بيانات متاحة');
+const pack={
+platform:'MAHARA 360',
+product:'BAQALATI 360',
+slug:entry.slug,
+storeName:entry.storeName||'',
+ownerPhone:entry.ownerPhone||'',
+plan:entry.plan||'MONTHLY',
+expiresAt:entry.expiresAt||todayStr()
+};
+const blob=new Blob([JSON.stringify(pack,null,2)],{type:'application/json'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;a.download=`mahara360-store-${sanitizeSlug(entry.slug)}.json`;
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+metrics.downloads=(Number(metrics.downloads)||0)+1;
+saveMetrics();renderDashboard();
+toast('تم تنزيل ملف بيانات المتجر');
+}
+
+function shareWhatsappActivation(entry){
+if(!entry)return;
+const msg=[
+`*تفعيل اشتراك منصة مهارة 360 — بقالتي 360*`,
+`المتجر: ${entry.storeName||entry.slug}`,
+`معرّف المتجر (slug): ${entry.slug}`,
+`الباقة: ${entry.plan==='YEARLY'?'سنوي':'شهري'}`,
+`تاريخ الانتهاء: ${entry.expiresAt}`
+].join('\n');
+window.open('https://wa.me/?text='+encodeURIComponent(msg),'_blank');
+}
+
+async function copyText(text,msg){
+if(!text)return toast('لا يوجد نص لنسخه');
+try{await navigator.clipboard.writeText(text);toast(msg||'تم النسخ');}
+catch(e){
+const ta=document.createElement('textarea');ta.value=text;document.body.appendChild(ta);ta.select();
+document.execCommand('copy');ta.remove();toast(msg||'تم النسخ');
+}
+}
+
+
+
+let adImageData='';
+function showAdImage(src){adImageData=src||'';
+ $('adImagePreview').style.display=src?'block':'none';
+ if(src)$('adImagePreviewImg').src=src;}
+$('adImageRemoveBtn').onclick=()=>{showAdImage('');$('adImage').value='';$('adImageFile').value='';};
+$('adImage').addEventListener('input',e=>showAdImage(e.target.value.trim()));
+$('adImageFile').addEventListener('change',e=>{
+ const f=e.target.files&&e.target.files[0];if(!f)return;
+ const img=new Image(),url=URL.createObjectURL(f);
+ img.onload=()=>{const max=1200,sc=Math.min(1,max/Math.max(img.width,img.height));
+  const cv=document.createElement('canvas');cv.width=Math.round(img.width*sc);cv.height=Math.round(img.height*sc);
+  cv.getContext('2d').drawImage(img,0,0,cv.width,cv.height);URL.revokeObjectURL(url);
+  showAdImage(cv.toDataURL('image/jpeg',0.82));$('adImage').value='';toast('تمت إضافة الصورة');};
+ img.onerror=()=>toast('تعذر قراءة الصورة');img.src=url;});
+
+let adsCache=[];
+async function loadAds(){
+ try{const d=await api('/admin/ads?t='+Date.now(),'GET');adsCache=Array.isArray(d.ads)?d.ads:[];}catch(e){adsCache=[];const el0=$('adsList');if(el0)el0.innerHTML='<div class="empty">تعذر تحميل الإعلانات: '+esc(e.message)+'<br>غالباً لم يُنشر worker.js الجديد في Cloudflare بعد.</div>';return;}
+ const el=$('adsList');if(!el)return;
+ el.innerHTML=adsCache.length?adsCache.map(o=>`<div class="panel" style="margin-top:10px">
+  <span class="badge ${Number(o.is_active)?'ok':'danger'}">${Number(o.is_active)?'منشور':'موقوف'}</span>
+  <span class="badge purple">${esc(o.badge||'إعلان')}</span>
+  <span class="badge">${o.store_slug?('متجر: '+esc(o.store_slug)):'كل المتاجر'}</span> <span class="badge">👁️ مرات الظهور: ${Number(o.impressions)||0}</span> <span class="badge">🔍 المشاهدات: ${Number(o.views)||0}</span> <span class="badge">📊 نسبة المشاهدة: ${o.impressions?Math.round((Number(o.views)||0)*100/Number(o.impressions)):0}%</span>
+  ${o.image_url?`<img src="${esc(o.image_url)}" alt="" style="width:100%;max-height:180px;object-fit:cover;border-radius:14px;margin-top:10px">`:''}<h3 style="margin:8px 0 4px">${esc(o.title||'')}</h3><p class="hint">${esc(o.text||'')}</p>
+  <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+  <button type="button" class="soft-btn" data-edit-ad="${esc(o.id)}">تعديل</button>
+  <button type="button" class="soft-btn" data-toggle-ad="${esc(o.id)}">${Number(o.is_active)?'إيقاف النشر':'نشر'}</button>
+  <button type="button" class="danger-btn" data-del-ad="${esc(o.id)}">حذف</button></div></div>`).join('')
+ :'<div class="empty">لا توجد إعلانات بعد، انشر أول إعلان من النموذج أعلاه</div>';
+}
+$('adResetBtn').onclick=()=>{$('adForm').reset();$('adId').value='';$('adActive').value='1';showAdImage('');};
+$('adForm').onsubmit=async e=>{e.preventDefault();
+ const payload={id:$('adId').value||undefined,title:$('adTitle').value.trim(),badge:$('adBadge').value.trim()||'إعلان',
+ text:$('adText').value.trim(),image_url:adImageData||$('adImage').value.trim(),link_url:$('adLink').value.trim(),
+ store_slug:$('adStoreSlug').value.trim(),is_active:Number($('adActive').value)};
+ if(!payload.title)return toast('اكتب عنوان الإعلان');
+ try{await api('/admin/ads','POST',payload);$('adForm').reset();$('adId').value='';showAdImage('');await loadAds();toast('تم نشر الإعلان');}
+ catch(err){toast(err.message);}};
+document.addEventListener('click',async e=>{
+ const ed=e.target.closest('[data-edit-ad]');
+ if(ed){const o=adsCache.find(x=>String(x.id)===String(ed.dataset.editAd));if(!o)return;
+  $('adId').value=o.id;$('adTitle').value=o.title||'';$('adBadge').value=o.badge||'';$('adText').value=o.text||'';
+  $('adImage').value=(o.image_url&&!o.image_url.startsWith('data:'))?o.image_url:'';showAdImage(o.image_url||'');$('adLink').value=o.link_url||'';$('adStoreSlug').value=o.store_slug||'';
+  $('adActive').value=String(Number(o.is_active)?1:0);window.scrollTo({top:0,behavior:'smooth'});return;}
+ const tg=e.target.closest('[data-toggle-ad]');
+ if(tg){const o=adsCache.find(x=>String(x.id)===String(tg.dataset.toggleAd));if(!o)return;
+  try{await api('/admin/ads','POST',{...o,is_active:Number(o.is_active)?0:1});await loadAds();}catch(err){toast(err.message);}return;}
+ const dl=e.target.closest('[data-del-ad]');
+ if(dl){if(!confirm('حذف هذا الإعلان؟'))return;
+  try{await api('/admin/ads/'+encodeURIComponent(dl.dataset.delAd),'DELETE');await loadAds();toast('تم حذف الإعلان');}catch(err){toast(err.message);}}
+});
+function switchTab(tab){
+document.querySelectorAll('.tab-btn').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+document.querySelectorAll('.pane').forEach(p=>p.classList.remove('active'));
+const pane=$('pane-'+tab);if(pane)pane.classList.add('active');
+if(tab==='ads')loadAds();
+}
+document.addEventListener('click',e=>{
+const t=e.target.closest('[data-tab]');
+if(t)switchTab(t.dataset.tab);
+});
+
+$('themeToggle').onclick=()=>{
+document.body.classList.toggle('dark');
+const dark=document.body.classList.contains('dark');
+$('themeToggle').textContent=dark?'☀ النهاري':'☾ المظهر';
+localStorage.setItem('MAHARA_ADMIN_THEME',dark?'dark':'light');
+};
+if(localStorage.getItem('MAHARA_ADMIN_THEME')==='dark'){
+document.body.classList.add('dark');$('themeToggle').textContent='☀ النهاري';
+}
+
+$('adminLoginForm').onsubmit=async e=>{
+e.preventDefault();
+const btn=$('adminLoginSubmitBtn');
+const password=($('adminPasswordInput').value||'').trim();
+if(!password)return toast('أدخل كلمة المرور');
+btn.disabled=true;
+try{
+const data=await api('/admin/login','POST',{password});
+if(!data||!data.token)throw new Error('لم يُرجع الخادم رمز الدخول.');
+setToken(data.token,$('adminRememberMe').checked);
+$('adminPasswordInput').value='';
+hideLoginOverlay();
+await fetchStores();
+toast('تم تسجيل الدخول بنجاح');
+}catch(err){
+toast(err.message);
+}finally{
+btn.disabled=false;
+}
+};
+
+$('adminLogoutBtn').onclick=()=>{
+setToken('');
+registry=[];
+renderRegistry();
+showLoginOverlay();
+toast('تم تسجيل الخروج');
+};
+
+$('saveMetricsBtn').onclick=()=>{
+metrics.extraUsers=Math.max(0,Number($('extraUsersInput').value)||0);
+metrics.downloads=Math.max(0,Number($('downloadsOverrideInput').value)||0);
+saveMetrics();renderDashboard();toast('تم حفظ الإحصائيات');
+};
+$('logDownloadBtn').onclick=()=>{metrics.downloads=(Number(metrics.downloads)||0)+1;saveMetrics();renderDashboard();toast('تم تسجيل تحميل جديد');};
+$('refreshStatsBtn').onclick=async()=>{await fetchStores();toast('تم تحديث الإحصائيات');};
+$('cloudPullBtn').onclick=async()=>{if(await fetchStores())toast('تم سحب المتاجر من الخادم');};
+$('cloudPushBtn').onclick=async()=>{if(await fetchStores())toast('تم تحديث البيانات من الخادم');};
+$('pullAdminGasBtn').onclick=async()=>{if(await fetchStores())toast('تم سحب المتاجر من الخادم');};
+$('pushAdminGasBtn').onclick=async()=>{if(await fetchStores())toast('تم تحديث العرض');};
+$('saveAdminGasBtn').onclick=async()=>{
+try{
+await api('/health','GET');
+renderAdminCloudUi(true,'الخادم متصل ويعمل بشكل طبيعي.');
+toast('الاتصال بالخادم سليم');
+}catch(err){
+renderAdminCloudUi(false,err.message);
+toast(err.message);
+}
+};
+
+function recalcExpiry(){
+const plan=$('planSelect').value;
+const defaultDays=plan==='YEARLY'?365:30;
+if(document.activeElement!==$('daysInput'))$('daysInput').value=defaultDays;
+const days=Math.max(1,Number($('daysInput').value)||defaultDays);
+const start=$('issuedAtInput').value||todayStr();
+$('expiresAtInput').value=addDaysToDate(start,days);
+}
+$('storeIdInput').value=generateAutoStoreId('');
+$('issuedAtInput').value=todayStr();
+recalcExpiry();
+
+$('regenStoreIdBtn').addEventListener('click',()=>{
+$('storeIdInput').value=generateAutoStoreId($('storeNameInput').value);
+toast('تم توليد معرّف متجر آلي جديد');
+});
+$('planSelect').addEventListener('change',()=>{$('daysInput').value=$('planSelect').value==='YEARLY'?365:30;recalcExpiry();});
+$('daysInput').addEventListener('input',recalcExpiry);
+$('issuedAtInput').addEventListener('change',recalcExpiry);
+$('recalcDateBtn').addEventListener('click',recalcExpiry);
+$('registrySearch').addEventListener('input',renderRegistry);
+
+let editingStoreId=null;
+function genPin(){return String(Math.floor(100000+Math.random()*900000));}
+function openStoreModal(entry){
+ editingStoreId=entry?entry.id:null;
+ $('storeModalTitle').textContent=entry?('تعديل متجر: '+(entry.storeName||entry.slug)):'إضافة متجر جديد';
+ $('createStoreSubmitBtn').textContent=entry?'حفظ تعديلات المتجر':'إنشاء المتجر والاشتراك في الخادم';
+ $('storeIdInput').value=entry?entry.slug:generateAutoStoreId('');
+ $('storeIdInput').readOnly=!!entry;$('regenStoreIdBtn').disabled=!!entry;
+ $('storeNameInput').value=entry?(entry.storeName||''):'';
+ $('ownerPhoneInput').value=entry?(entry.ownerPhone||''):'';
+ $('storeWhatsappInput').value=entry?(entry.whatsapp||''):'';
+ $('ownerPinInput').value='';$('ownerPinInput').required=!entry;
+ $('pinHint').textContent=entry?'(اتركه فارغاً للإبقاء على الحالي، أو ولّد جديداً)':'';
+ $('planSelect').value=entry?(entry.plan||'MONTHLY'):'MONTHLY';
+ $('daysInput').value=entry?(entry.days||30):30;
+ if(entry&&entry.expiresAt)$('expiresAtInput').value=entry.expiresAt;
+ $('storeModalOverlay').classList.add('active');
+}
+function closeStoreModal(){$('storeModalOverlay').classList.remove('active');editingStoreId=null;}
+$('closeStoreModalBtn').addEventListener('click',closeStoreModal);
+$('storeModalOverlay').addEventListener('click',e=>{if(e.target.id==='storeModalOverlay')closeStoreModal();});
+$('genPinBtn').addEventListener('click',()=>{$('ownerPinInput').value=genPin();toast('تم توليد PIN: '+$('ownerPinInput').value);});
+$('genForm').addEventListener('submit',async e=>{
+e.preventDefault();
+const btn=$('createStoreSubmitBtn');
+const slug=sanitizeSlug($('storeIdInput').value||generateAutoStoreId($('storeNameInput').value));
+const name=$('storeNameInput').value.trim();
+const owner_phone=normPhone($('ownerPhoneInput').value);
+const owner_pin=($('ownerPinInput').value||'').trim();
+const whatsapp=normPhone($('storeWhatsappInput').value);
+const plan=$('planSelect').value;
+const days=Math.max(1,Number($('daysInput').value)||30);
+const amount=Math.max(0,Number($('planAmountInput').value)||0);
+if(!name||!slug||!owner_phone||(!editingStoreId&&!owner_pin))return toast('يرجى تعبئة جميع الحقول المطلوبة'); if(owner_pin&&owner_pin.length<4)return toast('رمز PIN يجب أن يكون 4 أرقام على الأقل');
+btn.disabled=true;
+try{
+const res=editingStoreId?await api('/admin/stores/'+encodeURIComponent(editingStoreId)+'/update','POST',{name,owner_phone,owner_pin,whatsapp}):await api('/admin/stores','POST',{name,slug,owner_phone,owner_pin,whatsapp,plan,days,amount});
+const created=res&&res.store?normalizeStoreRow(res.store):{slug,storeName:name,ownerPhone:owner_phone,plan,days,expiresAt:addDaysToDate(todayStr(),days),active:true};
+showGeneratedOutput(created);
+await fetchStores({silent:true});
+$('storeIdInput').value=generateAutoStoreId('');
+$('ownerPinInput').value='';
+toast(editingStoreId?'تم حفظ تعديلات المتجر بنجاح':'تم إنشاء المتجر والاشتراك على الخادم بنجاح');closeStoreModal();
+}catch(err){
+toast(err.message);
+}finally{
+btn.disabled=false;
+}
+});
+
+$('copyCodeBtn').addEventListener('click',()=>copyText(lastGeneratedCode,'تم نسخ معرّف المتجر'));
+$('downloadLastPackBtn').addEventListener('click',()=>downloadActivationPack(lastGeneratedEntry));
+
+document.addEventListener('click',async e=>{
+const addBtn=e.target.closest('[data-open-add-store]');if(addBtn){openStoreModal(null);return;}
+const editBtn=e.target.closest('[data-edit-store]');if(editBtn){const entry=registry.find(x=>String(x.id)===String(editBtn.dataset.editStore));if(entry)openStoreModal(entry);return;}
+const delBtn=e.target.closest('[data-delete-store]');
+if(delBtn){const entry=registry.find(x=>String(x.id)===String(delBtn.dataset.deleteStore));if(!entry)return;
+ if(!confirm('حذف متجر «'+(entry.storeName||entry.slug)+'» نهائياً؟ سيُحذف معه منتجاته وزبائنه وطلباته واشتراكه، ولا يمكن التراجع.'))return;
+ if(!confirm('تأكيد أخير: حذف '+entry.slug+'؟'))return;
+ delBtn.disabled=true;
+ try{await api('/admin/stores/'+encodeURIComponent(entry.id)+'/delete','POST',{});deletedStoreIds.add(String(entry.id));registry=registry.filter(x=>String(x.id)!==String(entry.id));renderRegistry();await fetchStores({silent:true});toast('تم حذف المتجر نهائياً');}
+ catch(err){toast(err.message);}finally{delBtn.disabled=false;}return;}
+const packBtn=e.target.closest('[data-pack-reg]');
+if(packBtn){const entry=registry.find(x=>String(x.id)===String(packBtn.dataset.packReg));if(entry)downloadActivationPack(entry);return;}
+const waBtn=e.target.closest('[data-wa-reg]');
+if(waBtn){const entry=registry.find(x=>String(x.id)===String(waBtn.dataset.waReg));if(entry)shareWhatsappActivation(entry);return;}
+const copyRegBtn=e.target.closest('[data-copy-reg]');
+if(copyRegBtn){const entry=registry.find(x=>String(x.id)===String(copyRegBtn.dataset.copyReg));if(entry)copyText(entry.slug,'تم نسخ معرّف المتجر '+entry.slug);return;}
+const loadRegBtn=e.target.closest('[data-load-reg]');
+if(loadRegBtn){
+const entry=registry.find(x=>String(x.id)===String(loadRegBtn.dataset.loadReg));if(!entry)return;
+$('storeIdInput').value=entry.slug;$('storeNameInput').value=entry.storeName||'';$('ownerPhoneInput').value=entry.ownerPhone||'';
+$('storeWhatsappInput').value=entry.whatsapp||'';$('planSelect').value=entry.plan||'MONTHLY';$('daysInput').value=entry.days||30;
+$('issuedAtInput').value=entry.issuedAt||todayStr();$('expiresAtInput').value=entry.expiresAt||todayStr();
+showGeneratedOutput(entry);switchTab('codes');toast('تم تحميل بيانات المتجر');return;
+}
+const renewBtn=e.target.closest('[data-renew-store]');
+if(renewBtn){
+const entry=registry.find(x=>String(x.id)===String(renewBtn.dataset.renewStore));if(!entry)return;
+const plan=entry.plan==='YEARLY'?'YEARLY':'MONTHLY';
+const days=Math.max(1,Number(entry.days)||(plan==='YEARLY'?365:30));
+renewBtn.disabled=true;
+try{
+const res=await api(`/admin/stores/${encodeURIComponent(entry.id)}/renew`,'POST',{plan,days,amount:0});
+await fetchStores({silent:true});
+const updated=registry.find(x=>String(x.id)===String(entry.id))||entry;
+showGeneratedOutput(updated);
+toast(`تم تجديد اشتراك ${updated.storeName} حتى ${updated.expiresAt}`);
+}catch(err){toast(err.message);}finally{renewBtn.disabled=false;}
+return;
+}
+const togBtn=e.target.closest('[data-toggle-status]');
+if(togBtn){
+const entry=registry.find(x=>String(x.id)===String(togBtn.dataset.toggleStatus));if(!entry)return;
+togBtn.disabled=true;
+try{
+await api(`/admin/stores/${encodeURIComponent(entry.id)}/status`,'POST',{active:!entry.active});
+await fetchStores({silent:true});
+toast(!entry.active?'تمت إعادة تشغيل المتجر':'تم إيقاف المتجر');
+}catch(err){toast(err.message);}finally{togBtn.disabled=false;}
+}
+});
+
+
+$('resetDemoBtn').addEventListener('click',async()=>{
+ if(!confirm('تصفير كل البيانات التجريبية نهائياً؟ سيُحذف كل المتاجر ومنتجاتها وزبائنها وطلباتها ومبيعاتها وإعلاناتها، ولا يمكن التراجع.'))return;
+ const word=prompt('للتأكيد اكتب كلمة: تصفير');
+ if(word===null||word.trim()!=='تصفير')return toast('أُلغي التصفير');
+ const btn=$('resetDemoBtn');btn.disabled=true;btn.textContent='جارٍ التصفير…';
+ try{
+  const res=await api('/admin/reset-demo','POST',{confirm:'RESET'});
+  registry=[];deletedStoreIds.clear();lastGeneratedEntry=null;lastGeneratedCode='';
+  metrics={downloads:0,extraUsers:0};try{localStorage.setItem(METRICS_KEY,JSON.stringify(metrics));}catch(e){}
+  renderRegistry();await fetchStores({silent:true});if(typeof loadAds==='function')loadAds();
+  const d=res&&res.deleted?res.deleted:{};
+  toast('تم التصفير: حُذف '+(d.stores||0)+' متجر و'+(d.products||0)+' منتج و'+(d.customers||0)+' زبون و'+(d.orders||0)+' طلب');
+ }catch(err){toast(err.message);}
+ finally{btn.disabled=false;btn.textContent='🧹 تصفير كل البيانات التجريبية';}
+});
+$('exportRegistryBtn').addEventListener('click',()=>{
+if(!registry.length)return toast('السجل فارغ');
+const blob=new Blob([JSON.stringify(registry,null,2)],{type:'application/json'});
+const url=URL.createObjectURL(blob);
+const a=document.createElement('a');
+a.href=url;a.download='mahara360-stores-'+todayStr()+'.json';
+document.body.appendChild(a);a.click();a.remove();
+setTimeout(()=>URL.revokeObjectURL(url),1000);
+metrics.downloads=(Number(metrics.downloads)||0)+1;saveMetrics();renderDashboard();
+toast('تم تصدير السجل');
+});
+
+$('verifyCodeBtn').addEventListener('click',async()=>{
+const slug=sanitizeSlug($('verifyCodeInput').value);
+if(!slug)return toast('أدخل معرّف المتجر');
+try{
+const data=await api('/public/store?slug='+encodeURIComponent(slug),'GET');
+const st=data&&data.store?data.store:data;
+const active=st.is_active!==undefined?Boolean(Number(st.is_active)):(st.active===undefined?true:Boolean(Number(st.active)));
+const exp=String(st.expires_at||st.expiresAt||(data.subscription&&data.subscription.expires_at)||'—').slice(0,10);
+$('verifyResult').innerHTML=`
+  <div class="meta-row"><span>حالة المتجر</span><span class="badge ${active?'ok':'danger'}">${active?'نشط':'موقوف'}</span></div>
+  <div class="meta-row"><span>معرّف المتجر</span><b>${esc(st.slug||slug)}</b></div>
+  <div class="meta-row"><span>اسم المتجر</span><b>${esc(st.name||'—')}</b></div>
+  <div class="meta-row"><span>تاريخ الانتهاء</span><b>${esc(exp)}</b></div>
+`;
+}catch(err){
+$('verifyResult').innerHTML=`<div class="meta-row"><span>حالة الفحص</span><span class="badge danger">غير موجود</span></div><p class="hint">${esc(err.message)}</p>`;
+}
+});
+
+if(getToken()){hideLoginOverlay();fetchStores({silent:true});loadAds();}else{showLoginOverlay();}
+setInterval(()=>{
+if(document.visibilityState==='visible'&&getToken())fetchStores({silent:true});
+},30000);
+})();
+</script>
+</body>
+</html>
